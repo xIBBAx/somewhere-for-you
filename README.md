@@ -25,6 +25,7 @@ You can use this in two ways:
 - [Play it](#play-it)
 - [Make it for someone](#make-it-for-someone)
 - [Controls](#controls)
+- [How it works](#how-it-works)
 - [Built with](#built-with)
 - [Project status](#project-status)
 - [Browser support](#browser-support)
@@ -79,6 +80,15 @@ The people you give it to only need a desktop browser. They don't need Node.js o
 
 <p align="center"><img src="docs/images/personalize.jpg" alt="The Personalize screen with a live letter preview" width="760" /></p>
 
+**The short version.** About five minutes of setup, plus however long your letter takes:
+
+1. Fork this repository, then run `npm ci && npm run dev`.
+2. Open `http://localhost:5173/?personalize`. Put in the names, the letter, photos for the memory places, the characters and the music, and press **Save and restart the world**.
+3. Walk it once yourself.
+4. In Personalize, under **Your data**, choose **Export this world**. Unzip `my-world.zip` into `customize/`, run `npm run build` and put `dist/` online ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)). Send them the link.
+
+Anyone with that link can see the photos and the words, so use an address only they will know, or your host's password protection.
+
 **Without code:** open the game and choose **Explore → Personalize this world** (or visit `/?personalize`). Set the names, write the letter and the memory texts, add photos, choose the characters, the creature names, the music and the date the sky celebrates. Then press **Save and restart the world**. Everything stays in that browser: nothing is uploaded. **Export** saves the whole world as one `.zip` that you can import on another computer.
 
 **With code:** copy `customize/gift.example.json` to `customize/gift.json`, put your files in `customize/media/` and run `npm run build`. Your `gift.json` and media are ignored by Git, so they can't be committed by accident.
@@ -108,6 +118,20 @@ Press **/** in the game for the full list. The essentials:
 | F2 | hide the extras | F5 | refresh the universe |
 
 With the companion: **H** hold hands, **G** hug, **F** high five, **V** dance, **T** follow or wait.
+
+## How it works
+
+<p align="center"><img src="docs/media/scenes/rain.webp" alt="A heavy cloudburst over the home meadow: rain streaking past the explorer, the lamp post and the stalls, the sky closed in grey" width="720" /></p>
+
+**Weather.** The weather is a handful of numbers: rain, snow, cloud, wind, wetness and snow cover. Nine kinds of weather, from clear to thunderstorm and snow, are eased into those numbers over time, so nothing switches at once, and everything in the world reads the same ones: the ground darkens as it gets wet, snow settles and melts away slowly, the diyas go out in the rain. The sky itself is one shader, with its horizon, zenith, sun glow, cloud, rain and night as inputs. Press **2** to step through the seven skies. One of them is your real sky: with live weather turned on, the game asks [Open-Meteo](https://open-meteo.com/) for the weather where you are. It is off by default.
+
+**People.** Nobody in the world plays a recorded animation. Every pose is worked out each frame from the rest pose: the legs by analytic two-bone IK against the ground under each foot, so feet plant on slopes, with layers for jumping, gestures, looking, breathing and blinking blended on top. The horses and the monkeys use the same kind of solver.
+
+**Land.** The ground is a deterministic height function. The home region is laid out by hand and blends into seeded wild land, generated in 64 m chunks by Web Workers and streamed around you out to 300 m. Chunks move between three levels of detail by morphing their vertices, so the ground never pops.
+
+**Space.** Past the clouds, the solar system is modelled at 1:63.71 scale with real sizes, spins and orbits. Far from home, a floating origin keeps coordinates small, so 32-bit GPU floats stay precise.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the rest.
 
 ## Built with
 
@@ -174,6 +198,12 @@ AI wrote a lot of the code. I came up with the idea, decided what goes in, playe
 ## License
 
 The code and my own models, textures and artwork are under the [MIT License](LICENSE). Some third-party assets have their own licences (most are CC0 or public domain, the planet textures are CC BY 4.0 and the star catalogue is CC BY-SA 4.0). They're all listed with their credits in [ASSET_LICENSES.md](ASSET_LICENSES.md).
+
+## More by Ibrahim Sultan
+
+- [Ochrebound](https://github.com/xIBBAx/ochrebound): a painted 2.5D platformer you play in the browser.
+- [Clayvoyant](https://github.com/xIBBAx/clayvoyant): clay stop-motion films, written as plain text.
+- [ibrahimsultan.com](https://ibrahimsultan.com/): the rest of my work.
 
 ---
 
