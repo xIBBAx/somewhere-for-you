@@ -5,7 +5,7 @@ A 3D world that runs in your browser. Walk around it, ride horses, fly past the 
 Then change the names, the letter and the photos, and give it to someone.
 </p>
 
-<p align="center"><strong>Somewhere, For You created by <a href="https://ibrahimsultan.com/">Ibrahim Sultan</a>.</strong> · <a href="https://ibrahimsultan.com/somewhere"><b>Project page</b></a></p>
+<p align="center"><strong>Somewhere, For You created by <a href="https://ibrahimsultan.com/">Ibrahim Sultan</a>.</strong> · <a href="https://somewhere.ibrahimsultan.com/"><b>Play live in browser</b></a> · <a href="https://ibrahimsultan.com/somewhere"><b>Project page</b></a></p>
 
 <p align="center">
 <a href="docs/media/somewhere-for-you-trailer-720p.mp4"><img src="docs/media/poster.jpg" alt="Somewhere, For You: the trailer. The explorer at home at night, a rangoli ringed with lit diyas under a starry sky." width="880" /></a><br/>
