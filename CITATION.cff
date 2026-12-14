@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Somewhere, For You"
+abstract: >-
+  Somewhere, For You is an explorable 3D world that runs in a desktop browser, rooted in Indian
+  traditions, which a person can fill with their own names, letter and photographs and give to
+  someone. It is written in TypeScript and GLSL on Three.js: weather driven by a few shared
+  numbers, characters posed by inverse kinematics with no recorded clips, and terrain streamed by
+  Web Workers. It has no server, accounts or tracking.
+authors:
+  - family-names: Sultan
+    given-names: Ibrahim
+    alias: xIBBAx
+    city: Mumbai
+    country: IN
+    website: "https://ibrahimsultan.com/"
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+repository-code: "https://github.com/xIBBAx/somewhere-for-you"
+url: "https://ibrahimsultan.com/somewhere"
+version: 1.0.0
+date-released: "2026-12-13"
+license: MIT
+keywords:
+  - Three.js
+  - WebGL
+  - TypeScript
+  - GLSL
+  - procedural animation
+  - inverse kinematics
+  - terrain streaming
+  - browser game
