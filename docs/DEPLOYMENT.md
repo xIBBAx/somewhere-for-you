@@ -39,9 +39,20 @@ Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), us
 If live weather is off in your world, you can remove
 `https://api.open-meteo.com` from `connect-src` and use `geolocation=()`.
 
-Files in `assets/` have content hashes in their names and can be cached for a
-long time (`Cache-Control: public, max-age=31536000, immutable`); keep
-`index.html` uncached.
+### Caching
+
+The safe choice is to let browsers check every file on each visit
+(`Cache-Control: public, max-age=0, must-revalidate`). Netlify and Cloudflare
+Pages do this without any setting. Always do it for `index.html`, and for
+models, textures, fonts and sounds: they keep their names when they change, so
+a long cache would leave returning visitors with old ones after an update.
+
+Only the JavaScript and CSS in `assets/`, and everything in `assets/gift/`, have
+a content hash in their names. They can be cached for a long time
+(`Cache-Control: public, max-age=31536000, immutable`) if your host answers a
+missing file with a 404. Some hosts send `index.html` instead, Cloudflare Pages
+among them unless you add a `404.html`, and a browser could then keep that page
+in place of a script.
 
 ### Netlify
 
