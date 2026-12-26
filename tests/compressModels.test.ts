@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { createHash } from "node:crypto"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
@@ -11,6 +12,10 @@ import { withoutTextures } from "./glbHelpers"
 
 const files = (folder: string, type: RegExp): string[] =>
   readdirSync(folder, { recursive: true, encoding: "utf8" }).filter((name) => type.test(name)).map((name) => join(folder, name))
+
+/** A digest of an array's type and bytes: comparing the numbers one by one takes seconds. */
+const digest = (a: ArrayBufferView): string =>
+  `${a.constructor.name} ${createHash("sha1").update(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)).digest("hex")}`
 
 beforeAll(() => Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]))
 
@@ -25,18 +30,18 @@ describe("the build's model compression", () => {
   // a skinned rig; sparse morph targets, a clip and an already compressed file; a rig with textures
   it.each(["animals/duck-lod1.glb", "deer/roe-fawn-lod1.glb", "horses/onyx-lod1.glb"])("gives three.js the same geometry for %s", async (name) => {
     const bytes = readFileSync(`public/assets/${name}`)
-    const numbers = async (glb: Buffer): Promise<Map<string, unknown>> => {
+    const numbers = async (glb: Buffer): Promise<Map<string, string>> => {
       const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(withoutTextures(glb), "")
-      const out = new Map<string, unknown>()
+      const out = new Map<string, string>()
       gltf.scene.traverse((o) => {
         const mesh = o as THREE.SkinnedMesh
         if (!mesh.isMesh) return
         const { attributes, morphAttributes } = mesh.geometry
-        for (const [k, a] of Object.entries(attributes)) out.set(`${o.name} ${k}`, a.array)
-        for (const [k, list] of Object.entries(morphAttributes)) list?.forEach((a, i) => out.set(`${o.name} ${k} ${i}`, a.array))
-        if (mesh.isSkinnedMesh) out.set(`${o.name} bind`, mesh.skeleton.boneInverses.map((m) => m.elements))
+        for (const [k, a] of Object.entries(attributes)) out.set(`${o.name} ${k}`, digest(a.array))
+        for (const [k, list] of Object.entries(morphAttributes)) list?.forEach((a, i) => out.set(`${o.name} ${k} ${i}`, digest(a.array)))
+        if (mesh.isSkinnedMesh) out.set(`${o.name} bind`, digest(new Float64Array(mesh.skeleton.boneInverses.flatMap((m) => m.elements))))
       })
-      for (const clip of gltf.animations) for (const t of clip.tracks) out.set(`${clip.name} ${t.name}`, [t.times, t.values])
+      for (const clip of gltf.animations) for (const t of clip.tracks) out.set(`${clip.name} ${t.name}`, digest(t.times) + digest(t.values))
       return out
     }
     const before = await numbers(bytes)
