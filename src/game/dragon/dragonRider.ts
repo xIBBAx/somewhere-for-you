@@ -35,8 +35,6 @@ const seat = (): DragonSeat => ({
 
 export const dragonSeatRT: Record<CharacterId, DragonSeat> = { explorer: seat(), companion: seat() }
 
-export const onDragon = (id: CharacterId): boolean => dragonSeatRT[id].w > 0.001
-
 type SeatCache = { L: ArmGoal; R: ArmGoal; footL: THREE.Vector3; footR: THREE.Vector3; hips: THREE.Vector3 }
 const goal = (): ArmGoal => ({ target: new THREE.Vector3(), fingers: new THREE.Vector3(), palm: new THREE.Vector3(), weight: 0, grip: 0 })
 const caches: Record<CharacterId, SeatCache> = {

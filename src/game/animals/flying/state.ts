@@ -58,9 +58,3 @@ export function setFlightMode(agent: FlightIndividual, mode: FlightMode): void {
   agent.transitions++
 }
 
-export function setFlightActivity(agent: FlightIndividual, activity: FlightActivity): void {
-  if (agent.activity === activity) return
-  agent.activity = activity
-  agent.activityTime = 0
-  agent.transitions++
-}
