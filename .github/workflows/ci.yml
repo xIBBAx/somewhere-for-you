@@ -29,9 +29,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run lint
+      # ESLint takes about 35 seconds from nothing and under one when no file has changed. Its cache does not
+      # notice a new version of a plugin, so the lockfile and the config are part of the key.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .eslintcache
+          key: eslint-${{ hashFiles('package-lock.json', 'eslint.config.js') }}-${{ github.sha }}
+          restore-keys: eslint-${{ hashFiles('package-lock.json', 'eslint.config.js') }}-
+      - run: npm run lint -- --cache --cache-strategy content
       - run: npm test
-      - run: npm run build
+      # Not `npm run build`: that checks the types again first, and the step above has just done it.
+      - run: npx vite build
       - name: No personal files committed by mistake
         run: |
           if git ls-files --error-unmatch customize/gift.json >/dev/null 2>&1; then echo "customize/gift.json is committed"; exit 1; fi
