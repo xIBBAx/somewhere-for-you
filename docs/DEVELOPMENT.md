@@ -16,7 +16,7 @@
 | Command | What it does |
 |---|---|
 | `npm run dev` | development server with hot reload at http://localhost:5173 |
-| `npm run build` | typecheck, then a production build in `dist/` |
+| `npm run build` | typecheck, then a production build in `dist/`, with the models compressed (`tools/vite/compressModels.ts`) |
 | `npm run preview` | serve `dist/` at http://localhost:4173 with the production security headers |
 | `npm run typecheck` | TypeScript, no output |
 | `npm run lint` | ESLint |
@@ -101,7 +101,7 @@ windows or for files opened from disk. Serve the game (`npm run dev` or
 
 ```
 src/            the game (see docs/ARCHITECTURE.md)
-public/         static files served as-is: models, textures, fonts, music, the letter's scripts
+public/         static files: models (compressed in the build), textures, fonts, music, the letter's scripts
 customize/      your personalization (gift.json and media/ are git-ignored)
 asset-pipeline/ scripts that build the models and data in public/assets
 tests/          unit tests; tests/e2e/ browser tests

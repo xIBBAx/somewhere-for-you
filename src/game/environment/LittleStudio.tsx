@@ -2,7 +2,9 @@ import { VirtualLight, VirtualPointLight } from "../lightPool"
 import { useHubFrame } from "../hubGate"
 
 import { useEffect, useMemo, useRef } from "react"
-import { useGLTF } from "@react-three/drei"
+import { useLoader } from "@react-three/fiber"
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { assets } from "../../content/assets"
 import * as THREE from "three"
 import { useGame } from "../../state/gameStore"
@@ -59,7 +61,7 @@ const stickyColors = ["#f6c76b", "#f2a2b8", "#a9d3e8", "#cfa9e8"]
 export const LittleStudio = (): React.ReactElement => {
   const visited = useGame((s) => s.visited["little-studio"] ?? false)
   const seq = useRef(visited ? 3 : -1)
-  const gltf = useGLTF(assets.environment.littleStudio)
+  const gltf = useLoader(GLTFLoader, assets.environment.littleStudio, (loader) => { loader.setMeshoptDecoder(MeshoptDecoder) })
   const model = useMemo(() => {
     const scene = gltf.scene.clone(true)
     const materials: THREE.MeshStandardMaterial[] = []

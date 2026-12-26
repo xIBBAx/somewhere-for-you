@@ -3,6 +3,7 @@ import { awayFromEarth } from "../realmHook"
 import { useEffect, useMemo } from "react"
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { sfx } from "../../game/audio/audio"
 import { cameraRT, catRT, characterRT, input, avatarRT, worldRT, type AvatarBody, type PlayerGesture } from "../../game/runtime"
 import { useDiscoveries } from "../../state/discoveryStore"
@@ -31,7 +32,7 @@ type PropLib = Map<string, THREE.BufferGeometry>
 let propsPromise: Promise<PropLib> | null = null
 const loadProps = (): Promise<PropLib> => {
   if (propsPromise) return propsPromise
-  propsPromise = new GLTFLoader()
+  propsPromise = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     .loadAsync("/assets/props/props.glb")
     .then((gltf) => {
       const map: PropLib = new Map()

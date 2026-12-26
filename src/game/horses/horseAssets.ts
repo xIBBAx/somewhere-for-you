@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js"
 import type { BreedId, FaceMark, HorseIdentity } from "./breeds"
 import type { WingGroups } from "../pegasus/WingAnimator"
@@ -38,7 +39,7 @@ const loadTemplate = (breed: BreedId, lod: 0 | 1): Promise<Template | null> => {
   const key = `${breed}:${lod}`
   let p = templates.get(key)
   if (!p) {
-    p = new GLTFLoader().loadAsync(horseAssetUrl(breed, lod)).then((g) => {
+    p = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(horseAssetUrl(breed, lod)).then((g) => {
       let meta: HorseMeta | null = null
       g.scene.traverse((o) => {
         const raw = (o.userData as { horse?: string }).horse
