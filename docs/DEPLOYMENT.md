@@ -8,7 +8,7 @@ own server. There is no backend to run.
 
 ```bash
 npm ci
-npm run build          # dist/ is about 110 MB, mostly models and textures
+npm run build          # dist/ is about 90 MB, mostly models and textures
 npm run preview        # check it at http://localhost:4173 before uploading
 ```
 
@@ -62,9 +62,19 @@ GitHub Pages cannot send custom headers. The game works there; the policy
 above simply isn't enforced. Build with the right `base` for
 `https://<user>.github.io/<repo>/`.
 
+## Compressing the models in transit
+
+The build already compresses the 3D models, the largest part of a first visit
+(`tools/vite/compressModels.ts`). A host that also compresses `.glb` files as
+it sends them saves about a fifth more of their size, but few do by default:
+look for a `content-encoding` header on `/assets/characters/explorer.glb`. On
+Cloudflare, add a
+[Compression Rule](https://developers.cloudflare.com/rules/compression-rules/)
+for the file extension `glb`.
+
 ## Hosting limits
 
-`dist/` is about 110 MB, with the largest single file under 5 MB, so it fits
+`dist/` is about 90 MB, with the largest single file under 5 MB, so it fits
 the free tiers of the hosts above. Hosts with a per-file limit around 25 MB
 are fine.
 

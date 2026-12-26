@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
+import { compressModelsPlugin } from "./tools/vite/compressModels"
 import { giftLetterPlugin } from "./tools/vite/giftLetterPlugin"
 import { giftMediaPlugin } from "./tools/vite/giftMediaPlugin"
 import { CONTENT_SECURITY_POLICY } from "./tools/vite/securityHeaders"
@@ -10,7 +11,7 @@ import { CONTENT_SECURITY_POLICY } from "./tools/vite/securityHeaders"
 const polling = process.env.WATCH_POLLING === "1"
 
 export default defineConfig({
-  plugins: [react(), giftMediaPlugin(), giftLetterPlugin()],
+  plugins: [react(), giftMediaPlugin(), giftLetterPlugin(), compressModelsPlugin()],
   // Parallel dev servers must not share node_modules/.vite (it duplicates three.js).
   cacheDir: process.env.GAME_VITE_CACHE || undefined,
   // Pre-bundle the post-processing stack with React/three on first start, so

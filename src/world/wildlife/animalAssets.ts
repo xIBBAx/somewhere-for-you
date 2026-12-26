@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js"
 import { CAT_BREEDS } from "./catBreeds"
 import { disposeFadeable } from "../render/aerialFog"
@@ -290,7 +291,7 @@ const loadTemplate = (s: Species, lod = 0): Promise<Template | null> => {
   const key = `${s}:${lod}`
   let p = templates.get(key)
   if (!p) {
-    p = new GLTFLoader()
+    p = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
       .loadAsync(`/assets/animals/${s}${lod === 1 ? "-lod1" : ""}.glb`)
       .then((g) => ({ scene: g.scene }))
       .catch((error) => {

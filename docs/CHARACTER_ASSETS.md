@@ -79,7 +79,7 @@ Meshes named `body`, `eyes`, `brows`, `lashes`, `hair`, `teeth`, `outfit` or
 hair, eye and fabric shading, rain wetness and rim light. Anything else keeps
 its own glTF material. Keep textures at 2048 px or below, prefer WebP, and
 keep the whole model under about 60,000 triangles. Meshopt compression
-(`EXT_meshopt_compression`) is supported; Draco and KTX2 textures are not.
+(`EXT_` or `KHR_meshopt_compression`) is supported; Draco and KTX2 textures are not.
 
 ### From Blender
 

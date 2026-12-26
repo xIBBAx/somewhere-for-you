@@ -2,7 +2,9 @@ import { VirtualLight, VirtualPointLight } from "../lightPool"
 import { useHubFrame } from "../hubGate"
 
 import { useEffect, useMemo, useRef } from "react"
-import { useGLTF } from "@react-three/drei"
+import { useLoader } from "@react-three/fiber"
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { assets } from "../../content/assets"
 import { story } from "../../content/story"
 import * as THREE from "three"
@@ -68,7 +70,7 @@ export const CornerCafe = (): React.ReactElement => {
   const seq = useRef(visited ? 3 : -1)
   const signRef = useRef<THREE.Mesh>(null)
   const cafeGlow = useRef<VirtualPointLight>(null)
-  const gltf = useGLTF(assets.environment.cornerCafe)
+  const gltf = useLoader(GLTFLoader, assets.environment.cornerCafe, (loader) => { loader.setMeshoptDecoder(MeshoptDecoder) })
   const model = useMemo(() => {
     const scene = gltf.scene.clone(true)
     const materials: THREE.MeshStandardMaterial[] = []

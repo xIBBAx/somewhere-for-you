@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { setBarkDetail, setFoliageAtlas } from "./vegetationMaterials"
 
 /**
@@ -48,7 +49,7 @@ export const loadVegetationLibrary = (): Promise<VegetationLibrary> => {
       geometries.get(mesh.name)?.dispose()
       geometries.set(mesh.name, geometry)
     })
-    const loader = new GLTFLoader()
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     try {
       collect((await loader.loadAsync("/assets/vegetation/vegetation.glb")).scene)
     } catch (error) {
@@ -77,7 +78,7 @@ export const loadHighvaleVegetation = (): Promise<boolean> => {
   highvalePending = (async () => {
     const lib = await loadVegetationLibrary()
     try {
-      const gltf = await new GLTFLoader().loadAsync("/assets/highvale/highvale-vegetation.glb")
+      const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/assets/highvale/highvale-vegetation.glb")
       gltf.scene.traverse((object) => {
         const mesh = object as THREE.Mesh
         if (!mesh.isMesh) return

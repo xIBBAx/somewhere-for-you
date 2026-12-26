@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { useEffect, useMemo, useRef, useState } from "react"
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js"
 import { homeGroundHidden } from "../celestial/spaceState"
 import { originRT } from "../../world/origin"
@@ -135,7 +136,7 @@ const makeSkin = (part: "top" | "bottom", u: SkinUniforms): THREE.MeshStandardMa
 type Rig = { scene: THREE.Group; clip: THREE.AnimationClip | null; skins: THREE.MeshStandardMaterial[]; uniforms: SkinUniforms }
 
 const loadRig = async (): Promise<Rig> => {
-  const gltf = await new GLTFLoader().loadAsync(URL)
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(URL)
   const uniforms: SkinUniforms = { uTime: { value: 0 }, uGlow: { value: 0.3 } }
   const top = makeSkin("top", uniforms), bottom = makeSkin("bottom", uniforms)
   gltf.scene.traverse((o) => {

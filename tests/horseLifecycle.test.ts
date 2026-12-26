@@ -5,7 +5,10 @@ import { disposeHorseModel, makeHorseModel, setHorseLod, setTackVisible, type Ho
 
 const { loadAsync } = vi.hoisted(() => ({ loadAsync: vi.fn() }))
 vi.mock("three/examples/jsm/loaders/GLTFLoader.js", () => ({
-  GLTFLoader: class { loadAsync = loadAsync },
+  GLTFLoader: class {
+    loadAsync = loadAsync
+    setMeshoptDecoder() { return this }
+  },
 }))
 
 // Only network delivery and the decorative hair canvas are mocked. Real

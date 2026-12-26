@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber"
 import { useEffect, useMemo, useState } from "react"
 import * as THREE from "three"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
 import { nightBlend } from "../../../game/environment/celestialLighting"
 import { worldRT } from "../../../game/runtime"
 import { worldHeight } from "../../terrain"
@@ -19,7 +20,7 @@ const DRAW = 1400
 let pending: Promise<THREE.Group | null> | null = null
 const litWindows: THREE.MeshStandardMaterial[] = []
 const loadVillage = (): Promise<THREE.Group | null> => {
-  pending ??= new GLTFLoader().loadAsync("/assets/highvale/highvale-village.glb").then((gltf) => {
+  pending ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync("/assets/highvale/highvale-village.glb").then((gltf) => {
     gltf.scene.traverse((o) => {
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh) return
