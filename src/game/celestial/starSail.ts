@@ -812,11 +812,4 @@ export const wingsAgain = (h: HorseState, speed: number): void => {
   thawTime()
 }
 
-/** HUD and QA: the mount's sky readout. */
-export const sailInfo = (h: HorseState): { altitude: number; nearest: string; speed: number; throttle: number } => {
-  mountUniverse(h, _u)
-  const n = nearestBody(_u)
-  return { altitude: n.altitude, nearest: n.body.def.name, speed: h.speed, throttle: h.flight?.throttle ?? 0 }
-}
-
 export { EARTH_R, universe }
